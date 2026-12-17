@@ -1,4 +1,13 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1726">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Professor Paulo Vitor Franco: personal training presencial em Salvador e Lauro de Freitas ou online para todo o Brasil, e aulas de natação para crianças a partir dos 6 anos e adultos.">
 <title>Professor Paulo Vitor</title>
+<script>document.documentElement.className+=' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,10 +29,13 @@
     --font-display:'Big Shoulders Display','Arial Narrow',sans-serif;
     --font-cond:'Big Shoulders Text','Arial Narrow',sans-serif;
     --font-body:'Work Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
+
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px;}
   body{
     margin:0;
     background:var(--ink);
@@ -96,9 +108,12 @@
     top:0;
     z-index:40;
     background:rgba(10,23,38,0.85);
+    -webkit-backdrop-filter:blur(10px);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
+    transition:background .3s var(--ease), border-color .3s var(--ease);
   }
+  header.scrolled{background:rgba(10,23,38,0.94);border-bottom-color:var(--line-strong);}
   .nav{
     display:flex;
     align-items:center;
@@ -330,14 +345,7 @@
     fill:var(--text);
   }
 
-  @media (prefers-reduced-motion: no-preference){
-    .route-line{
-      stroke-dasharray:1400;
-      stroke-dashoffset:1400;
-      animation:draw 1.8s ease-out .15s forwards;
-    }
-    @keyframes draw{to{stroke-dashoffset:0;}}
-  }
+  /* (a animação do percurso agora dispara quando o gráfico aparece na tela: ver bloco "MOVIMENTO" no fim) */
 
   .route-legend{
     list-style:none;
@@ -524,7 +532,134 @@
   .footer-links{display:flex;gap:24px;list-style:none;margin:0;padding:0;}
   .footer-links a{font-size:14px;color:var(--text-muted);text-decoration:none;}
   .footer-links a:hover{color:var(--accent-soft);}
+
+  /* ---------- MOBILE: toque, leitura e navegação ---------- */
+  body{overflow-x:clip;}
+  a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+  .footer-links a{display:inline-block;padding:12px 0;}
+  .nav-toggle .i-close{display:none;}
+  .nav[data-open="true"] .nav-toggle .i-open{display:none;}
+  .nav[data-open="true"] .nav-toggle .i-close{display:inline;}
+  .progress{
+    position:fixed;top:0;left:0;right:0;height:3px;z-index:60;
+    background:linear-gradient(90deg,var(--accent),var(--accent-soft));
+    transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+  }
+  .dock{display:none;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    .nav{padding:10px 20px;gap:12px;}
+    .brand img{height:30px;}
+    .brand-name{font-size:15px;}
+    .nav-cta .btn-primary{display:none;}              /* o botão fixo no rodapé faz esse papel */
+    .nav-toggle{width:44px;height:44px;}
+    .mobile-menu{padding:4px 20px 14px;}
+    .mobile-menu a{padding:16px 4px;font-size:17px;}
+
+    .hero{padding:36px 0 40px;}
+    .badge{font-size:12.5px;line-height:1.4;padding:9px 14px;border-radius:16px;align-items:flex-start;margin-bottom:22px;}
+    .badge .dot{margin-top:6px;}
+    .hero h1{font-size:clamp(34px,calc((100vw - 40px) / 7.6),64px);margin-bottom:20px;}   /* "sua transformação." cabe numa linha em qualquer largura */
+    .hero-sub{font-size:16.5px;margin-bottom:28px;}
+    .hero-ctas{flex-direction:column;gap:12px;margin-bottom:40px;}
+    .hero-ctas .btn{width:100%;justify-content:center;min-height:54px;}
+
+    section{padding:56px 0;}
+    .section-head{margin-bottom:30px;}
+    .sobre-grid{gap:32px;}
+    .trajetoria{margin-top:64px;}
+    .portrait-card{padding:24px 22px;}
+    .principle{padding:28px 22px;}
+    .service-card{padding:26px 22px;}
+    .service-card .btn{align-self:stretch;justify-content:center;min-height:52px;}
+    .testi-card{padding:26px 20px 22px;}
+    .faq-item summary{padding:18px 2px;min-height:60px;font-size:17px;}
+    .faq-item summary .plus{width:34px;height:34px;font-size:18px;}
+    .route-next{padding:20px 18px;}
+    .route-next .btn{width:100%;justify-content:center;min-height:52px;}
+    .cta-final{padding:64px 0 72px;}
+    .cta-final .btn{width:100%;justify-content:center;min-height:54px;}
+    .footer-inner{flex-direction:column;align-items:flex-start;}
+    .footer-links{flex-wrap:wrap;gap:0 22px;}
+    footer{padding:40px 0 calc(104px + env(safe-area-inset-bottom));}
+
+    /* gráfico da trajetória: o desenho de 920px encolhe ~2,7x no celular, então engrossamos traços e pontos */
+    .route-line{stroke-width:7;}
+    .route-line-dashed{stroke-width:6;stroke-dasharray:4 20;}
+    .route-pt{transform:scale(1.9);}
+
+    /* botão fixo "glass" no rodapé (aparece depois do primeiro botão do topo, some perto do final) */
+    .dock{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      position:fixed;z-index:50;left:14px;right:14px;
+      bottom:calc(14px + env(safe-area-inset-bottom));
+      min-height:56px;padding:0 22px;border-radius:100px;
+      background:rgba(43,163,232,0.93);color:#04121e;
+      -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 16px 36px -12px rgba(43,163,232,0.6), inset 0 1px 0 rgba(255,255,255,0.22);
+      font-weight:700;font-size:16px;text-decoration:none;
+      opacity:0;visibility:hidden;transform:translateY(140%);
+      transition:transform .6s var(--spring), opacity .3s var(--ease), visibility 0s .6s;
+    }
+    .dock.show{opacity:1;visibility:visible;transform:none;transition:transform .6s var(--spring), opacity .3s var(--ease), visibility 0s 0s;}
+    .dock.show:active{transform:scale(.97);}
+    .dock svg{width:22px;height:22px;flex:none;}
+  }
+
+  /* ---------- MOVIMENTO (mola, revelar ao rolar, pulso) ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+  @keyframes fadein{from{opacity:0;}to{opacity:1;}}
+  @keyframes pop{from{opacity:0;transform:scale(.2);}to{opacity:1;transform:scale(1);}}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes pulse-ring{0%{transform:scale(1);opacity:.7;}100%{transform:scale(3.4);opacity:0;}}
+  @keyframes drift{from{transform:translate(0,0) scale(1);}to{transform:translate(-44px,28px) scale(1.14);}}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:none;}}
+  @keyframes faqIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+
+  .badge .dot{position:relative;}
+  .route-pop,.route-pt{transform-box:view-box;}
+
+  @media (prefers-reduced-motion: no-preference){
+    /* entrada da primeira dobra, em sequência (só CSS: não depende de JS e não pisca) */
+    .hero .badge,.hero h1,.hero-sub,.hero-ctas,.stats{animation:rise 1s var(--spring) both;animation-delay:calc(var(--i,0) * 110ms + 100ms);}
+    .hero .badge{--i:0;} .hero h1{--i:1;} .hero-sub{--i:2;} .hero-ctas{--i:3;} .stats{--i:4;}
+    .hero::before{animation:drift 16s ease-in-out infinite alternate;}
+    .badge .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:pulse-ring 2.2s ease-out infinite;}
+    .mobile-menu{animation:menuIn .35s var(--ease);}
+    .faq-item[open] p{animation:faqIn .4s var(--ease);}
+
+    .btn{transition:transform .5s var(--spring), background .2s ease, border-color .2s ease, color .2s ease;}
+    .btn:active{transform:scale(.96);}
+    @media (hover:hover){
+      .service-card,.principle,.portrait-card,.testi-card{transition:transform .6s var(--spring), border-color .4s var(--ease), box-shadow .4s var(--ease);}
+      .service-card:hover,.portrait-card:hover,.testi-card:hover{transform:translateY(-4px);border-color:rgba(127,208,255,0.45);box-shadow:0 18px 40px -20px rgba(43,163,232,0.45);}
+    }
+
+    /* revelar ao rolar (o JS marca os blocos com data-reveal; sem JS tudo aparece normal) */
+    .js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease), transform .9s var(--spring);transition-delay:var(--d,0s);}
+    .js [data-reveal].in{opacity:1;transform:none;}
+
+    /* percurso: a linha se desenha e os pontos "pulam" na ordem, só quando o gráfico entra na tela */
+    .js .trajetoria:not(.in) .route-line{opacity:0;}
+    .js .route-line{stroke-dasharray:1;stroke-dashoffset:1;}
+    .js .trajetoria.in .route-line{animation:draw 2.2s var(--ease) .15s forwards;}
+    .js .route-pop{opacity:0;}
+    .js .trajetoria.in .route-pop{animation:pop .7s var(--spring) both;animation-delay:var(--d,0s);}
+    .js .route-line-dashed{opacity:0;}
+    .js .trajetoria.in .route-line-dashed{animation:fadein .6s ease 2.2s both;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;}
+  }
 </style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header>
   <nav class="nav" id="mainNav">
@@ -540,12 +675,12 @@
       <li><a href="#duvidas">Dúvidas</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="btn btn-primary" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener">
+      <a class="btn btn-primary" aria-label="Chamar no WhatsApp" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 14.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C9.2 9 8.7 7.8 8.5 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.7 3.7 13.4 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3z"/></svg>
         <span>Chamar no WhatsApp</span>
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="i-open" d="M3 6h18M3 12h18M3 18h18"/><path class="i-close" d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
     </div>
   </nav>
@@ -574,11 +709,11 @@
       </div>
       <div class="stats">
         <div class="stat">
-          <div class="stat-num">2 anos</div>
+          <div class="stat-num"><span class="count" data-to="2">2</span> anos</div>
           <div class="stat-label">de personal trainer — estágio na Vilas Fitness</div>
         </div>
         <div class="stat">
-          <div class="stat-num">6 anos+</div>
+          <div class="stat-num"><span class="count" data-to="6">6</span> anos+</div>
           <div class="stat-label">idade mínima atendida nas aulas de natação</div>
         </div>
         <div class="stat">
@@ -630,19 +765,28 @@
         <p class="prose" style="color:var(--text-muted);margin-bottom:8px;">Como num percurso de corrida: subidas, uma queda no meio do caminho e uma retomada que continua até hoje.</p>
 
         <svg class="route-chart" viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linha do tempo da trajetória do Professor Paulo Vitor, dos anos de adolescência até hoje">
-          <path class="route-line" d="M30,190 C130,190 130,250 220,250 C320,250 320,140 470,140 C560,140 560,65 730,65"/>
+          <path class="route-line" pathLength="1" d="M30,190 C130,190 130,250 220,250 C320,250 320,140 470,140 C560,140 560,65 730,65"/>
           <path class="route-line-dashed" d="M730,65 C805,65 805,25 880,25"/>
 
-          <circle class="route-dot" cx="220" cy="250" r="12"/>
-          <text class="route-num" x="220" y="255" text-anchor="middle">1</text>
+          <!-- cada ponto fica num grupo na posição dele: .route-pt aumenta no celular, .route-pop anima a entrada -->
+          <g transform="translate(220 250)"><g class="route-pt"><g class="route-pop" style="--d:.45s">
+            <circle class="route-dot" r="12"/>
+            <text class="route-num" y="5" text-anchor="middle">1</text>
+          </g></g></g>
 
-          <circle class="route-dot" cx="470" cy="140" r="12"/>
-          <text class="route-num" x="470" y="145" text-anchor="middle">2</text>
+          <g transform="translate(470 140)"><g class="route-pt"><g class="route-pop" style="--d:.95s">
+            <circle class="route-dot" r="12"/>
+            <text class="route-num" y="5" text-anchor="middle">2</text>
+          </g></g></g>
 
-          <circle class="route-dot" cx="730" cy="65" r="12"/>
-          <text class="route-num" x="730" y="70" text-anchor="middle">3</text>
+          <g transform="translate(730 65)"><g class="route-pt"><g class="route-pop" style="--d:1.9s">
+            <circle class="route-dot" r="12"/>
+            <text class="route-num" y="5" text-anchor="middle">3</text>
+          </g></g></g>
 
-          <circle class="route-dot-open" cx="880" cy="25" r="11"/>
+          <g transform="translate(880 25)"><g class="route-pt"><g class="route-pop" style="--d:2.5s">
+            <circle class="route-dot-open" r="11"/>
+          </g></g></g>
         </svg>
 
         <ol class="route-legend">
@@ -818,21 +962,117 @@
   </div>
 </footer>
 
+<a class="dock" id="dock" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 14.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C9.2 9 8.7 7.8 8.5 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.7 3.7 13.4 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3z"/></svg>
+  Chamar no WhatsApp
+</a>
+
 <script>
-  var toggle = document.getElementById('navToggle');
-  var nav = document.getElementById('mainNav');
-  var menu = document.getElementById('mobileMenu');
-  toggle.addEventListener('click', function(){
-    var open = nav.getAttribute('data-open') === 'true';
-    nav.setAttribute('data-open', String(!open));
-    toggle.setAttribute('aria-expanded', String(!open));
-    menu.style.display = !open ? 'flex' : 'none';
-  });
-  menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      nav.setAttribute('data-open', 'false');
-      toggle.setAttribute('aria-expanded', 'false');
-      menu.style.display = 'none';
+(function(){
+  var d = document, root = d.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = d.querySelector('header');
+  var nav = d.getElementById('mainNav');
+  var toggle = d.getElementById('navToggle');
+  var menu = d.getElementById('mobileMenu');
+
+  /* ---- menu do celular (abre/fecha pelo CSS via data-open) ---- */
+  function setMenu(open){
+    nav.setAttribute('data-open', String(open));
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  toggle.addEventListener('click', function(){ setMenu(nav.getAttribute('data-open') !== 'true'); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  d.addEventListener('click', function(e){ if (!header.contains(e.target)) setMenu(false); });
+  d.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+  /* ---- barra de progresso + cabeçalho que "firma" ao rolar ---- */
+  var bar = d.getElementById('progress'), ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.pageYOffset || root.scrollTop, max = root.scrollHeight - root.clientHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      header.classList.toggle('scrolled', y > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- revelar ao rolar: o JS marca os blocos, o CSS anima (e respeita "reduzir movimento") ---- */
+  var groups = [
+    '.sobre-grid > div:first-child > *', '.portrait-card',
+    '.trajetoria > .eyebrow, .trajetoria > .section-title, .trajetoria > .prose',
+    '.route-legend li', '.route-next',
+    '.section-head', '.principle', '.service-card', '.testi-note', '.testi-card', '.faq-item',
+    '.cta-final .wrap > *'
+  ];
+  groups.forEach(function(sel, gi){
+    d.querySelectorAll(sel).forEach(function(el){
+      var p = el.parentNode, key = '_rv' + gi, n = p[key] || 0;
+      p[key] = n + 1;                                   // escalonamento só entre irmãos do mesmo grupo
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--d', Math.min(n, 4) * 70 + 'ms');
     });
   });
+
+  var targets = d.querySelectorAll('[data-reveal]');
+  var traj = d.querySelector('.trajetoria'), chart = d.querySelector('.route-chart');
+  var stats = d.querySelector('.stats'), counts = d.querySelectorAll('.count');
+
+  function show(el){
+    el.classList.add('in');
+    // depois que termina, tira a marca pra não atrapalhar o hover dos cards
+    setTimeout(function(){ el.removeAttribute('data-reveal'); el.style.removeProperty('--d'); }, 1800);
+  }
+  function countUp(el){
+    var to = +el.getAttribute('data-to'), t0 = null, dur = 1200;
+    function step(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('in'); });
+    if (traj) traj.classList.add('in');
+  } else {
+    counts.forEach(function(c){ c.textContent = '0'; });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target === chart) traj.classList.add('in');
+        else if (e.target === stats) setTimeout(function(){ counts.forEach(countUp); }, 500);
+        else show(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function(el){ io.observe(el); });
+    if (chart) io.observe(chart);
+    if (stats) io.observe(stats);
+  }
+
+  /* ---- botão fixo do WhatsApp (celular): aparece depois dos botões do topo, some perto do final ---- */
+  var dock = d.getElementById('dock'), heroCtas = d.querySelector('.hero-ctas');
+  if (dock && heroCtas && 'IntersectionObserver' in window) {
+    var past = false, atEnd = [false, false];
+    var update = function(){ dock.classList.toggle('show', past && !atEnd[0] && !atEnd[1]); };
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ past = !e.isIntersecting && e.boundingClientRect.top < 0; update(); });
+    }).observe(heroCtas);
+    [d.querySelector('.cta-final'), d.querySelector('footer')].forEach(function(el, i){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ atEnd[i] = e.isIntersecting; update(); });
+      }, { threshold: 0.25 }).observe(el);
+    });
+  }
+})();
 </script>
+</body>
+</html>
