@@ -221,7 +221,7 @@
   }
   .hero-sub strong{color:var(--text);font-weight:600;}
 
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:56px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:0;}   /* o espaço até os números vem do gap do grid do hero */
 
   .stats{
     display:grid;
@@ -562,14 +562,14 @@
     .badge .dot{margin-top:6px;}
     .hero h1{font-size:clamp(34px,calc((100vw - 40px) / 7.6),64px);margin-bottom:20px;}   /* "sua transformação." cabe numa linha em qualquer largura */
     .hero-sub{font-size:16.5px;margin-bottom:28px;}
-    .hero-ctas{flex-direction:column;gap:12px;margin-bottom:40px;}
+    .hero-ctas{flex-direction:column;gap:12px;}
     .hero-ctas .btn{width:100%;justify-content:center;min-height:54px;}
 
     section{padding:56px 0;}
     .section-head{margin-bottom:30px;}
     .sobre-grid{gap:32px;}
     .trajetoria{margin-top:64px;}
-    .portrait-card{padding:24px 22px;}
+    .portrait-body{padding:22px 20px 24px;}
     .principle{padding:28px 22px;}
     .service-card{padding:26px 22px;}
     .service-card .btn{align-self:stretch;justify-content:center;min-height:52px;}
@@ -623,8 +623,9 @@
 
   @media (prefers-reduced-motion: no-preference){
     /* entrada da primeira dobra, em sequência (só CSS: não depende de JS e não pisca) */
-    .hero .badge,.hero h1,.hero-sub,.hero-ctas,.stats{animation:rise 1s var(--spring) both;animation-delay:calc(var(--i,0) * 110ms + 100ms);}
-    .hero .badge{--i:0;} .hero h1{--i:1;} .hero-sub{--i:2;} .hero-ctas{--i:3;} .stats{--i:4;}
+    .hero .badge,.hero h1,.hero-sub,.hero-ctas,.hero-photo,.stats{animation:rise 1s var(--spring) both;animation-delay:calc(var(--i,0) * 110ms + 100ms);}
+    .hero .badge{--i:0;} .hero h1{--i:1;} .hero-sub{--i:2;} .hero-ctas{--i:3;} .hero-photo{--i:2;} .stats{--i:4;}
+    .hero-photo img{animation:foco 1.8s var(--ease) .1s both;}   /* a foto "assenta" (zoom leve) ao entrar */
     .hero::before{animation:drift 16s ease-in-out infinite alternate;}
     .badge .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:pulse-ring 2.2s ease-out infinite;}
     .mobile-menu{animation:menuIn .35s var(--ease);}
@@ -649,6 +650,47 @@
     .js .trajetoria.in .route-pop{animation:pop .7s var(--spring) both;animation-delay:var(--d,0s);}
     .js .route-line-dashed{opacity:0;}
     .js .trajetoria.in .route-line-dashed{animation:fadein .6s ease 2.2s both;}
+  }
+
+  /* ---------- FOTOS + INSTAGRAM ---------- */
+  @keyframes foco{from{transform:scale(1.09);}to{transform:scale(1);}}
+
+  .hero-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;}
+  .hero-photo{
+    position:relative;margin:0;overflow:hidden;
+    border-radius:24px;border:1px solid var(--line-strong);background:var(--ink-raised);
+    box-shadow:0 30px 60px -32px rgba(0,0,0,0.7);
+  }
+  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(10,23,38,0.7));pointer-events:none;}
+  .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:35% 50%;}
+  .ig-chip{
+    position:absolute;z-index:2;left:14px;bottom:14px;
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;
+    border-radius:100px;background:rgba(16,31,52,0.62);
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+    border:1px solid rgba(231,237,245,0.24);
+    color:var(--text);text-decoration:none;font-weight:600;font-size:14px;
+    transition:transform .5s var(--spring), background .2s ease;
+  }
+  .ig-chip svg{width:18px;height:18px;flex:none;color:var(--accent-soft);}
+  .ig-chip:hover{background:rgba(16,31,52,0.85);}
+  .ig-chip:active{transform:scale(.96);}
+
+  .portrait-card{padding:0;overflow:hidden;}
+  .portrait-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 100%;}
+  .portrait-body{padding:26px 28px 28px;}
+
+  .cta-ig{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;color:var(--accent-soft);text-decoration:none;font-weight:600;font-size:15px;}
+  .cta-ig svg{width:18px;height:18px;flex:none;}
+  .cta-ig:hover{text-decoration:underline;text-underline-offset:4px;}
+
+  @media (min-width:641px) and (max-width:959px){
+    .hero-photo img{aspect-ratio:16/10;object-position:35% 26%;}
+  }
+  @media (min-width:960px){
+    .hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);column-gap:56px;row-gap:56px;align-items:center;}
+    .stats{grid-column:1 / -1;}
+    .hero h1{font-size:clamp(42px,5.4vw,80px);}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -697,6 +739,7 @@
 
   <section class="hero" style="border-top:none;">
     <div class="wrap hero-inner">
+      <div class="hero-copy">
       <span class="badge"><span class="dot"></span>Paulo Vitor (Educação Física · Unime) · Personal Training &amp; Natação</span>
       <h1>Seu treino,<br><span class="accent-line">sua transformação.</span></h1>
       <p class="hero-sub">Professor Paulo Vitor Franco é personal trainer e professor de natação, com um método construído na própria prática de mudar o corpo: treino com <strong>constância, não com sofrimento</strong> — presencial em Salvador e Lauro de Freitas, ou online para todo o Brasil.</p>
@@ -707,6 +750,14 @@
         </a>
         <a class="btn btn-ghost" href="#sobre">Conhecer a metodologia</a>
       </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="foto-treino.webp" width="1000" height="1190" alt="Professor Paulo Vitor puxando uma corda naval em treino ao ar livre" decoding="async">
+        <a class="ig-chip" href="https://www.instagram.com/paulovitorprof/" target="_blank" rel="noopener" aria-label="Instagram do Professor Paulo Vitor: @paulovitorprof">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.7" fill="currentColor" stroke="none"/></svg>
+          <span>@paulovitorprof</span>
+        </a>
+      </figure>
       <div class="stats">
         <div class="stat">
           <div class="stat-num"><span class="count" data-to="2">2</span> anos</div>
@@ -739,7 +790,8 @@
           </blockquote>
         </div>
         <div class="portrait-card">
-          <img class="portrait-icon" src="logo-icon.png" alt="">
+          <img class="portrait-photo" src="foto-corrida.webp" width="900" height="1341" alt="Professor Paulo Vitor correndo na orla, com uma garrafa de hidratação na mão" loading="lazy" decoding="async">
+          <div class="portrait-body">
           <h3>Professor Paulo Vitor</h3>
           <div class="portrait-role">Educação Física · Unime</div>
           <ul class="portrait-facts">
@@ -756,6 +808,7 @@
               <span>Atende em Salvador e Lauro de Freitas</span>
             </li>
           </ul>
+          </div>
         </div>
       </div>
 
@@ -939,6 +992,10 @@
         Chamar no WhatsApp
       </a>
       <div class="cta-phone">(71) 98179-1704</div>
+      <a class="cta-ig" href="https://www.instagram.com/paulovitorprof/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.7" fill="currentColor" stroke="none"/></svg>
+        <span>Ou acompanhe o dia a dia em @paulovitorprof</span>
+      </a>
     </div>
   </section>
 
@@ -957,6 +1014,7 @@
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#duvidas">Dúvidas</a></li>
+      <li><a href="https://www.instagram.com/paulovitorprof/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="https://wa.me/5571981791704" target="_blank" rel="noopener">WhatsApp</a></li>
     </ul>
   </div>
