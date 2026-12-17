@@ -1,0 +1,838 @@
+<title>Professor Paulo Vitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1726;
+    --ink-raised:#101f34;
+    --ink-raised-2:#16283f;
+    --line: rgba(231,237,245,0.10);
+    --line-strong: rgba(231,237,245,0.18);
+    --text:#e7edf5;
+    --text-muted:#93a6bb;
+    --text-faint:#5f7286;
+    --accent:#2ba3e8;
+    --accent-soft:#7fd0ff;
+    --accent-dim: rgba(43,163,232,0.14);
+    --accent-dim-strong: rgba(43,163,232,0.26);
+
+    --font-display:'Big Shoulders Display','Arial Narrow',sans-serif;
+    --font-cond:'Big Shoulders Text','Arial Narrow',sans-serif;
+    --font-body:'Work Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:0.2px;}
+  p{margin:0;}
+  ::selection{background:var(--accent-dim-strong);color:var(--text);}
+
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible{
+    outline:2px solid var(--accent-soft);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .prose{max-width:62ch;}
+
+  .eyebrow{
+    font-family:var(--font-cond);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-soft);
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:15px;
+    padding:14px 24px;
+    border-radius:100px;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{
+    background:var(--accent);
+    color:#04121e;
+  }
+  .btn-primary:hover{background:var(--accent-soft);}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--line-strong);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--accent-soft);color:var(--accent-soft);}
+  .btn svg{width:18px;height:18px;flex:none;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:40;
+    background:rgba(10,23,38,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:14px 28px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;}
+  .brand img{height:34px;width:auto;}
+  .brand-name{font-family:var(--font-cond);font-weight:700;font-size:16px;letter-spacing:0.02em;color:var(--text);white-space:nowrap;}
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    list-style:none;
+    margin:0;padding:0;
+  }
+  .nav-links a{
+    font-size:14.5px;
+    font-weight:500;
+    text-decoration:none;
+    color:var(--text-muted);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .nav-toggle{
+    display:none;
+    background:none;border:1px solid var(--line-strong);
+    border-radius:8px;
+    width:40px;height:40px;
+    align-items:center;justify-content:center;
+    color:var(--text);
+  }
+  .nav-toggle svg{width:20px;height:20px;}
+
+  @media (max-width: 860px){
+    .nav-links{display:none;}
+    .nav-toggle{display:inline-flex;}
+    .nav-cta .btn-primary span{display:none;}
+    .nav-cta .btn-primary{padding:12px;}
+    .nav[data-open="true"] + .mobile-menu{display:flex;}
+  }
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    gap:2px;
+    padding:8px 28px 20px;
+    border-bottom:1px solid var(--line);
+    background:var(--ink);
+  }
+  .mobile-menu a{
+    padding:12px 4px;
+    text-decoration:none;
+    color:var(--text-muted);
+    font-weight:500;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:76px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-220px; right:-160px;
+    width:620px;height:620px;
+    background:radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;}
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:100px;
+    border:1px solid var(--line-strong);
+    background:var(--ink-raised);
+    font-family:var(--font-cond);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--text-muted);
+    margin-bottom:28px;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;}
+
+  .hero h1{
+    font-size:clamp(42px, 7vw, 92px);
+    line-height:0.98;
+    margin-bottom:24px;
+  }
+  .hero h1 .accent-line{color:var(--accent-soft);}
+
+  .hero-sub{
+    max-width:56ch;
+    font-size:clamp(16px, 2vw, 19px);
+    color:var(--text-muted);
+    margin-bottom:36px;
+  }
+  .hero-sub strong{color:var(--text);font-weight:600;}
+
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:56px;}
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+    padding-top:32px;
+  }
+  .stat{padding-right:24px;}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:24px;}
+  .stat-num{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(28px, 4vw, 44px);
+    font-variant-numeric:tabular-nums;
+    color:var(--text);
+    line-height:1;
+  }
+  .stat-label{
+    margin-top:8px;
+    font-size:13.5px;
+    color:var(--text-muted);
+    max-width:22ch;
+  }
+
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr;gap:18px;}
+    .stat{padding-right:0;}
+    .stat + .stat{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:18px;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .section-title{font-size:clamp(28px,3.6vw,40px);margin-top:10px;}
+
+  /* ---------- SOBRE ---------- */
+  .sobre-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:920px){.sobre-grid{grid-template-columns:1fr;gap:40px;}}
+
+  .sobre-grid p + p{margin-top:18px;color:var(--text-muted);}
+  .sobre-grid p:first-of-type{color:var(--text);font-size:18px;}
+
+  blockquote{
+    margin:32px 0 0;
+    padding:22px 0 0;
+    border-top:1px solid var(--line-strong);
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:22px;
+    line-height:1.35;
+    color:var(--text);
+  }
+  blockquote cite{
+    display:block;
+    margin-top:14px;
+    font-family:var(--font-body);
+    font-weight:500;
+    font-style:normal;
+    font-size:14px;
+    color:var(--accent-soft);
+  }
+
+  .portrait-card{
+    border:1px solid var(--line-strong);
+    background:var(--ink-raised);
+    border-radius:20px;
+    padding:28px;
+  }
+  .portrait-icon{
+    width:88px;height:auto;
+    margin-bottom:22px;
+  }
+  .portrait-card h3{font-size:22px;margin-bottom:4px;}
+  .portrait-role{color:var(--accent-soft);font-size:14px;font-weight:600;margin-bottom:20px;}
+  .portrait-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+  .portrait-facts li{
+    display:flex;gap:10px;
+    font-size:14.5px;
+    color:var(--text-muted);
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .portrait-facts li:first-child{border-top:none;padding-top:0;}
+  .portrait-facts svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--accent);}
+
+  /* ---------- TRAJETORIA (route chart) ---------- */
+  .trajetoria{margin-top:96px;}
+  .route-chart{width:100%;height:auto;display:block;margin-bottom:8px;}
+  .route-line{
+    fill:none;
+    stroke:var(--accent);
+    stroke-width:3;
+    stroke-linecap:round;
+  }
+  .route-line-dashed{
+    fill:none;
+    stroke:var(--text-faint);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-dasharray:2 10;
+  }
+  .route-dot{fill:var(--ink);stroke:var(--accent);stroke-width:3;}
+  .route-dot-open{fill:none;stroke:var(--text-faint);stroke-width:2.5;stroke-dasharray:3 5;}
+  .route-num{
+    font-family:var(--font-cond);
+    font-weight:700;
+    font-size:15px;
+    fill:var(--text);
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .route-line{
+      stroke-dasharray:1400;
+      stroke-dashoffset:1400;
+      animation:draw 1.8s ease-out .15s forwards;
+    }
+    @keyframes draw{to{stroke-dashoffset:0;}}
+  }
+
+  .route-legend{
+    list-style:none;
+    margin:36px 0 0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  @media (max-width:720px){.route-legend{grid-template-columns:1fr;}}
+
+  .route-legend li{
+    border-top:2px solid var(--line-strong);
+    padding-top:14px;
+  }
+  .route-legend .rl-num{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:22px;
+    color:var(--accent-soft);
+  }
+  .route-legend .rl-title{
+    font-family:var(--font-cond);
+    font-weight:600;
+    font-size:14.5px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin:6px 0 6px;
+  }
+  .route-legend .rl-body{font-size:14px;color:var(--text-muted);}
+
+  .route-next{
+    margin-top:28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    padding:20px 24px;
+    border:1px dashed var(--line-strong);
+    border-radius:16px;
+    background:var(--accent-dim);
+  }
+  .route-next p{font-family:var(--font-display);font-weight:700;font-size:19px;}
+  .route-next span{color:var(--accent-soft);}
+
+  /* ---------- METODOLOGIA ---------- */
+  .principles{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+  }
+  @media (max-width:820px){.principles{grid-template-columns:1fr;}}
+  .principle{background:var(--ink-raised);padding:36px 32px;}
+  .principle svg{width:32px;height:32px;color:var(--accent);margin-bottom:20px;}
+  .principle h3{font-size:20px;margin-bottom:12px;}
+  .principle p{color:var(--text-muted);font-size:14.5px;}
+
+  /* ---------- SERVICOS ---------- */
+  .services{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  @media (max-width:720px){.services{grid-template-columns:1fr;}}
+  .service-card{
+    border:1px solid var(--line-strong);
+    border-radius:20px;
+    padding:32px;
+    display:flex;
+    flex-direction:column;
+    background:linear-gradient(180deg, var(--ink-raised), var(--ink-raised-2));
+  }
+  .service-tag{
+    font-family:var(--font-cond);
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent-soft);
+    margin-bottom:16px;
+  }
+  .service-card h3{font-size:23px;margin-bottom:12px;}
+  .service-card p{color:var(--text-muted);font-size:14.5px;flex:1;}
+  .service-card .btn{margin-top:24px;align-self:flex-start;}
+
+  /* ---------- DEPOIMENTOS ---------- */
+  .testi-note{
+    border:1px solid var(--line-strong);
+    background:var(--ink-raised);
+    border-radius:14px;
+    padding:16px 20px;
+    font-size:14px;
+    color:var(--text-muted);
+    margin-bottom:36px;
+  }
+  .testi-note strong{color:var(--accent-soft);}
+  .testimonials{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  @media (max-width:720px){.testimonials{grid-template-columns:1fr;}}
+  .testi-card{
+    position:relative;
+    border:1px dashed var(--line-strong);
+    border-radius:18px;
+    padding:28px;
+  }
+  .testi-model{
+    position:absolute;
+    top:16px;right:16px;
+    font-family:var(--font-cond);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    border:1px solid var(--line-strong);
+    padding:3px 8px;
+    border-radius:100px;
+  }
+  .testi-stars{color:var(--accent);font-size:14px;letter-spacing:2px;margin-bottom:16px;}
+  .testi-quote{color:var(--text-muted);font-size:14.5px;font-style:italic;margin-bottom:20px;}
+  .testi-who{font-size:14px;font-weight:600;color:var(--text);}
+  .testi-role{font-size:13px;color:var(--text-faint);}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:780px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-item summary{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:22px 4px;
+    cursor:pointer;
+    font-family:var(--font-cond);
+    font-weight:600;
+    font-size:17px;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary .plus{
+    flex:none;
+    width:26px;height:26px;
+    border-radius:50%;
+    border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent-soft);
+    font-size:16px;
+    transition:transform .2s ease;
+  }
+  .faq-item[open] summary .plus{transform:rotate(45deg);}
+  .faq-item p{padding:0 4px 22px;color:var(--text-muted);max-width:64ch;font-size:14.5px;}
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    text-align:center;
+    padding:96px 0;
+  }
+  .cta-final h2{font-size:clamp(32px,5vw,52px);margin-bottom:18px;}
+  .cta-final p{color:var(--text-muted);max-width:50ch;margin:0 auto 36px;font-size:17px;}
+  .cta-final .btn{margin:0 auto;}
+  .cta-phone{margin-top:22px;font-family:var(--font-cond);color:var(--text-faint);font-size:14.5px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:48px 0;}
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .footer-brand{display:flex;align-items:center;gap:12px;}
+  .footer-brand img{height:30px;}
+  .footer-brand div{font-size:13.5px;color:var(--text-faint);}
+  .footer-brand strong{display:block;color:var(--text-muted);font-size:14.5px;}
+  .footer-links{display:flex;gap:24px;list-style:none;margin:0;padding:0;}
+  .footer-links a{font-size:14px;color:var(--text-muted);text-decoration:none;}
+  .footer-links a:hover{color:var(--accent-soft);}
+</style>
+
+<header>
+  <nav class="nav" id="mainNav">
+    <a href="#top" class="brand">
+      <img src="logo-icon.png" alt="Logo Professor Paulo Vitor">
+      <span class="brand-name">Professor Paulo Vitor</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#metodologia">Metodologia</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 14.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C9.2 9 8.7 7.8 8.5 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.7 3.7 13.4 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3z"/></svg>
+        <span>Chamar no WhatsApp</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre">Sobre</a>
+    <a href="#metodologia">Metodologia</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="border-top:none;">
+    <div class="wrap hero-inner">
+      <span class="badge"><span class="dot"></span>Paulo Vitor (Educação Física · Unime) · Personal Training &amp; Natação</span>
+      <h1>Seu treino,<br><span class="accent-line">sua transformação.</span></h1>
+      <p class="hero-sub">Professor Paulo Vitor Franco é personal trainer e professor de natação, com um método construído na própria prática de mudar o corpo: treino com <strong>constância, não com sofrimento</strong> — presencial em Salvador e Lauro de Freitas, ou online para todo o Brasil.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 14.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C9.2 9 8.7 7.8 8.5 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.7 3.7 13.4 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3z"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#sobre">Conhecer a metodologia</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">2 anos</div>
+          <div class="stat-label">de personal trainer — estágio na Vilas Fitness</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6 anos+</div>
+          <div class="stat-label">idade mínima atendida nas aulas de natação</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Presencial &amp; online</div>
+          <div class="stat-label">Salvador e Lauro de Freitas, ou online para todo o Brasil</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sobre-grid">
+        <div>
+          <span class="eyebrow">Sobre o professor</span>
+          <h2 class="section-title" style="margin-bottom:24px;">Paulo Vitor Franco</h2>
+          <p>Sou o Professor Paulo Vitor Franco. Na adolescência, venci a obesidade correndo — e foi ali que aprendi, na prática, o que ninguém tinha me explicado antes: treino de verdade se constrói aos poucos, com paciência e constância, não com sofrimento.</p>
+          <p>Hoje meu foco é o personal training: treino pensado sob medida pro seu objetivo e pra sua rotina real, presencial em Salvador e Lauro de Freitas ou online para todo o Brasil. Também dou aulas de natação, presenciais, para crianças a partir dos 6 anos e adultos.</p>
+          <p>Meu método nasce da minha própria transformação: entender o corpo, respeitar o tempo de cada aluno e nunca perder de vista o motivo que trouxe você até aqui.</p>
+          <blockquote>
+            "Eu não ensino um exercício. Eu ensino o caminho que eu mesmo percorri."
+            <cite>— Professor Paulo Vitor</cite>
+          </blockquote>
+        </div>
+        <div class="portrait-card">
+          <img class="portrait-icon" src="logo-icon.png" alt="">
+          <h3>Professor Paulo Vitor</h3>
+          <div class="portrait-role">Educação Física · Unime</div>
+          <ul class="portrait-facts">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+              <span>Foco principal: Personal Training (presencial ou online)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
+              <span>Aulas de natação: crianças a partir dos 6 anos e adultos</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+              <span>Atende em Salvador e Lauro de Freitas</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="trajetoria">
+        <span class="eyebrow">Trajetória</span>
+        <h2 class="section-title" style="margin-bottom:12px;">Uma trajetória, não uma linha reta</h2>
+        <p class="prose" style="color:var(--text-muted);margin-bottom:8px;">Como num percurso de corrida: subidas, uma queda no meio do caminho e uma retomada que continua até hoje.</p>
+
+        <svg class="route-chart" viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linha do tempo da trajetória do Professor Paulo Vitor, dos anos de adolescência até hoje">
+          <path class="route-line" d="M30,190 C130,190 130,250 220,250 C320,250 320,140 470,140 C560,140 560,65 730,65"/>
+          <path class="route-line-dashed" d="M730,65 C805,65 805,25 880,25"/>
+
+          <circle class="route-dot" cx="220" cy="250" r="12"/>
+          <text class="route-num" x="220" y="255" text-anchor="middle">1</text>
+
+          <circle class="route-dot" cx="470" cy="140" r="12"/>
+          <text class="route-num" x="470" y="145" text-anchor="middle">2</text>
+
+          <circle class="route-dot" cx="730" cy="65" r="12"/>
+          <text class="route-num" x="730" y="70" text-anchor="middle">3</text>
+
+          <circle class="route-dot-open" cx="880" cy="25" r="11"/>
+        </svg>
+
+        <ol class="route-legend">
+          <li>
+            <div class="rl-num">01</div>
+            <div class="rl-title">Adolescência</div>
+            <div class="rl-body">O início de uma mudança pessoal que, com o tempo, viraria profissão.</div>
+          </li>
+          <li>
+            <div class="rl-num">02</div>
+            <div class="rl-title">Vilas Fitness · 2 anos</div>
+            <div class="rl-body">Estagiário de personal trainer — os primeiros alunos, os primeiros treinos montados do zero.</div>
+          </li>
+          <li>
+            <div class="rl-num">03</div>
+            <div class="rl-title">Escola Acalento · hoje</div>
+            <div class="rl-body">Professor de natação: 11 turmas, do Jardim de Infância ao 9º ano — e o personal training ganhando corpo.</div>
+          </li>
+        </ol>
+
+        <div class="route-next">
+          <p>Próximo ponto do percurso: <span>pode ser o seu treino.</span></p>
+          <a class="btn btn-primary" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener">Começar minha trajetória</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodologia">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Metodologia</span>
+          <h2 class="section-title">Três ideias por trás de cada aula</h2>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14.5-4.5M20 12a8 8 0 0 1-14.5 4.5M14.5 4.5V8h3.5M9.5 19.5V16H6"/></svg>
+          <h3>Constância, não sofrimento</h3>
+          <p>O treino que funciona é o que você consegue repetir. Cargas e ritmos aumentam aos poucos, no tempo de cada corpo.</p>
+        </div>
+        <div class="principle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4.5-3-8-6.4-8-10.5A5 5 0 0 1 12 7a5 5 0 0 1 8 3.5C20 14.6 16.5 18 12 21z"/></svg>
+          <h3>Empatia como ponto de partida</h3>
+          <p>Paulo já esteve do outro lado da balança. Ensina sem julgamento, porque sabe exatamente onde dói começar.</p>
+        </div>
+        <div class="principle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <h3>Um método, todas as idades</h3>
+          <p>Da natação, a partir dos 6 anos, ao personal training presencial ou online: a metodologia se adapta à fase — não a pessoa que se adapta a ela.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Serviços</span>
+          <h2 class="section-title">Onde o Professor Paulo Vitor pode te ajudar</h2>
+        </div>
+      </div>
+      <div class="services">
+        <div class="service-card">
+          <div class="service-tag">Presencial &amp; online</div>
+          <h3>Personal Training</h3>
+          <p>Treino individual, presencial em Salvador e Lauro de Freitas (academia parceira ou no seu espaço) ou online para todo o Brasil. Programação pensada pro seu objetivo e pra sua rotina real, não pra uma planilha genérica.</p>
+          <a class="btn btn-ghost" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Tenho%20interesse%20no%20Personal%20Training." target="_blank" rel="noopener">Falar sobre Personal →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-tag">Crianças &amp; adultos</div>
+          <h3>Aulas de Natação</h3>
+          <p>Para crianças a partir dos 6 anos e adultos, com foco em segurança na água e evolução técnica — no ritmo de cada aluno, em qualquer fase.</p>
+          <a class="btn btn-ghost" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Quero%20saber%20mais%20sobre%20as%20aulas%20de%20nata%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar sobre Natação →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Depoimentos</span>
+          <h2 class="section-title">O que os alunos dizem</h2>
+        </div>
+      </div>
+      <p class="testi-note"><strong>Protótipo:</strong> os cards abaixo são modelos de exemplo, pra você visualizar o layout. Antes de publicar, a gente troca por depoimentos reais de alunos do Professor Paulo Vitor.</p>
+      <div class="testimonials">
+        <div class="testi-card">
+          <span class="testi-model">Modelo</span>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"[Espaço para o depoimento real — ex: como era antes de treinar com o Professor Paulo Vitor, o que mudou, como se sente hoje.]"</p>
+          <div class="testi-who">Nome do aluno(a)</div>
+          <div class="testi-role">Personal Training</div>
+        </div>
+        <div class="testi-card">
+          <span class="testi-model">Modelo</span>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"[Espaço para depoimento de responsável — ex: evolução da criança nas aulas de natação.]"</p>
+          <div class="testi-who">Nome do responsável</div>
+          <div class="testi-role">Mãe/pai de aluno(a) de Natação</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Dúvidas frequentes</span>
+          <h2 class="section-title">Perguntas frequentes</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>Onde as aulas e treinos acontecem?<span class="plus">+</span></summary>
+          <p>O personal training pode ser presencial (Salvador e Lauro de Freitas, em academia parceira ou no seu espaço) ou online para todo o Brasil. As aulas de natação são presenciais, em piscina parceira ou a combinar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Atende crianças e adultos?<span class="plus">+</span></summary>
+          <p>Sim. A natação atende crianças a partir dos 6 anos e adultos; o personal training é voltado para adultos e adolescentes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Preciso já estar em forma pra começar?<span class="plus">+</span></summary>
+          <p>Não. O próprio Professor Paulo Vitor começou do zero — o treino é montado a partir de onde você está hoje, não de onde "deveria" estar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como funciona o primeiro contato?<span class="plus">+</span></summary>
+          <p>É pelo WhatsApp: você conta seu objetivo e sua rotina, e o Professor Paulo Vitor monta uma proposta de treino sob medida.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quais as formas de pagamento e valores?<span class="plus">+</span></summary>
+          <p>Os valores variam de acordo com o serviço e a frequência combinada. Fale pelo WhatsApp pra receber uma proposta personalizada.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <span class="eyebrow">Vamos treinar</span>
+      <h2 style="margin-top:14px;">Pronto pra começar sua trajetória?</h2>
+      <p>Manda uma mensagem agora, conta seu objetivo e o Professor Paulo Vitor te responde direto no WhatsApp.</p>
+      <a class="btn btn-primary" href="https://wa.me/5571981791704?text=Ol%C3%A1%2C%20Professor%20Paulo%20Vitor%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 14.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C9.2 9 8.7 7.8 8.5 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.7 3.7 13.4 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3z"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <div class="cta-phone">(71) 98179-1704</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="logo-icon.png" alt="">
+      <div>
+        <strong>Professor Paulo Vitor</strong>
+        Personal Training · Natação · Salvador e Lauro de Freitas
+      </div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+      <li><a href="https://wa.me/5571981791704" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  var menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', function(){
+    var open = nav.getAttribute('data-open') === 'true';
+    nav.setAttribute('data-open', String(!open));
+    toggle.setAttribute('aria-expanded', String(!open));
+    menu.style.display = !open ? 'flex' : 'none';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.setAttribute('data-open', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.style.display = 'none';
+    });
+  });
+</script>
